@@ -35,21 +35,18 @@ New days are added as I go through the course (10 weeks in all).
 You need Python (the version is in each day's `.python-version`) and uv.
 
 ```bash
-cd /pwp_ai/
-cd /week/
-cd /day/
+cd /pwp_ai/                                     # To reach into pwp_ai directory
+cd /week/                                       # To reach into pwp_ai/week directory
+cd /day/                                        # To reach into pwp_ai/week/day directory
 
-uv init --vcs none Day_03_Your_Topic
+uv init --vcs none Day_03_Your_Topic            # To make/ create/ initiallise any new day
 
 # If needed .env then copy existed .env or make copy from .env.example and then put the keys
-
 Copy-Item "C/D/E/F:\Path\To\Source\.env"        # 01. Copy existed .env
-
 
 Copy-Item .env.example .env                     # 02. Make copy from .env example     # open .env and add your own keys
 
 # Sync
-
 uv sync
 uv run python hello_llm.py
 ```
