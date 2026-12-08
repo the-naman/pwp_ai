@@ -8,22 +8,24 @@ from the first LLM call onwards. Every day is a small, runnable [uv](https://doc
 
 ## Stack
 
-| Tool | Used for |
-|---|---|
+| Tool        | Used for                                                    |
+| ----------- | ----------------------------------------------------------- |
 | Python + uv | One small project per day, with pinned versions (`uv.lock`) |
-| Groq API | Calling large language models (LLMs) |
-| Qdrant | Vector database (coming in later weeks) |
-| Jupyter | Trying things out step by step |
+| Groq API    | Calling large language models (LLMs)                        |
+| Qdrant      | Vector database (coming in later weeks)                     |
+| Jupyter     | Trying things out step by step                              |
 
 ## Progress
 
 <!-- progress:start -->
-| Week | Day | Topic | What I built |
-|---|---|---|---|
-| 1 | 01 | [First LLM Call](week_01/day_01_First_LLM_Call) | hello_llm.py and a notebook: send a prompt to an LLM through Groq and read the reply |
-| 1 | 02 | [Role And Temperature](week_01/day_02_Role_And_Temperature) | System, user and assistant roles; how temperature changes the answers |
+
+| Week | Day | Topic                                                       | What I built                                                                         |
+| ---- | --- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 1    | 01  | [First LLM Call](week_01/day_01_First_LLM_Call)             | hello_llm.py and a notebook: send a prompt to an LLM through Groq and read the reply |
+| 1    | 02  | [Role And Temperature](week_01/day_02_Role_And_Temperature) | System, user and assistant roles; how temperature changes the answers                |
 
 _2 days done in 1 week. This table is updated automatically from each day's `pyproject.toml` description._
+
 <!-- progress:end -->
 
 New days are added as I go through the course (10 weeks in all).
@@ -67,4 +69,4 @@ The course videos and materials belong to their author and are not copied here.
 
 ---
 
-**Naman**, data engineer learning AI engineering · [kumarnaman.com](https://kumarnaman.com) · [GitHub](https://github.com/the-naman)
+<p align="center">**Kumar Naman**, Data Engineer Learning AI Engineering · [kumarnaman.com](https://kumarnaman.com) · [GitHub](https://github.com/the-naman)</p>
