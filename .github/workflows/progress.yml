@@ -1,10 +1,10 @@
 name: progress
-# Keeps the Progress table in README.md up to date: after every push that adds or changes a day folder,
-# tools/progress.py rebuilds the table, and a README change is committed back by github-actions[bot].
+# Keeps the Progress table and the Layout tree in README.md up to date: after every push to main,
+# tools/progress.py rebuilds both, and a README change is committed back by github-actions[bot].
+# The bot's own push uses GITHUB_TOKEN, so it does not start this workflow again.
 on:
   push:
     branches: [main]
-    paths: ["week_*/**", "tools/progress.py", ".github/workflows/progress.yml"]
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-      - name: Rebuild the progress table
+      - name: Rebuild Progress and Layout
         run: python3 tools/progress.py
       - name: Commit README.md if it changed
         run: |
@@ -28,5 +28,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git commit -m "Update progress table in README"
+          git commit -m "Update Progress and Layout in README"
           git push

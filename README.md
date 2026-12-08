@@ -46,16 +46,23 @@ Each day's own `README.md` says what it covers and how to run it.
 
 ## Layout
 
+<!-- layout:start -->
+
 ```
 pwp_ai/
 ├── README.md
 ├── .gitignore
-├── .env.example                      # key names only, no values
-├── tools/progress.py                 # rebuilds the Progress table (runs on GitHub after each push)
+├── .env.example                    # key names only, no values
+├── .github/workflows/progress.yml  # runs tools/progress.py on GitHub after each push
+├── tools/progress.py               # rebuilds Progress and Layout in this README
 └── week_01/
-    ├── day_01_First_LLM_Call/        # uv project: pyproject.toml, uv.lock, src/, notebook
+    ├── day_01_First_LLM_Call/      # hello_llm.py, hello_llm.ipynb
     └── day_02_Role_And_Temperature/
 ```
+
+_Updated automatically from the files in the repo (ignored files such as `.env` never show)._
+
+<!-- layout:end -->
 
 ## Keys and secrets
 
@@ -69,4 +76,4 @@ The course videos and materials belong to their author and are not copied here.
 
 ---
 
-**Kumar Naman**, Data Engineer Learning AI Engineering · [Portfolio](https://kumarnaman.com) · [GitHub](https://github.com/the-naman)
+<p align="center"><b>Kumar Naman</b>, Data Engineer Learning AI Engineering · <a href="https://kumarnaman.com/">Portfolio</a> · <a href="https://github.com/the-naman">GitHub</a></p>
