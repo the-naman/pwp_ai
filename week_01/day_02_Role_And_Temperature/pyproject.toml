@@ -1,7 +1,7 @@
 [project]
-name = "day-02"
+name = "day-02-role-and-temperature"
 version = "0.1.0"
-description = "System, user and assistant roles; how temperature changes the answers"
+description = "Add your description here"
 readme = "README.md"
 authors = [
     { name = "Kumar Naman", email = "103568455+the-naman@users.noreply.github.com" }
@@ -10,7 +10,7 @@ requires-python = ">=3.14"
 dependencies = []
 
 [project.scripts]
-day-02 = "day_02:main"
+day-02-role-and-temperature = "day_02_role_and_temperature:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
