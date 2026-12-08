@@ -64,9 +64,9 @@ API keys stay in local `.env` files, which git ignores. The `.env.example` files
 
 ## Credit
 
-Course by **Padho with Pratyush** (YouTube). The code and notes here are my own work while following it.
+Course by **_Padho with Pratyush_** (YouTube). The code and notes here are my own work while following it.
 The course videos and materials belong to their author and are not copied here.
 
 ---
 
-**Kumar Naman**, Data Engineer Learning AI Engineering · [kumarnaman.com](https://kumarnaman.com) · [GitHub](https://github.com/the-naman)
+**Kumar Naman**, Data Engineer Learning AI Engineering · [Portfolio](https://kumarnaman.com) · [GitHub](https://github.com/the-naman)
