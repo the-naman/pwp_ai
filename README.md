@@ -42,12 +42,14 @@ cd /day/
 uv init --vcs none Day_03_Your_Topic
 
 # If needed .env then copy existed .env or make copy from .env.example and then put the keys
-# 01. Copy existed .env
-Copy-Item "C/D/E/F:\Path\To\Source\.env" .
 
-# 02. Make copy from .env example
-cp .env.example .env        # Windows PowerShell: Copy-Item .env.example .env
-# open .env and add your own keys
+Copy-Item "C/D/E/F:\Path\To\Source\.env"        # 01. Copy existed .env
+
+
+Copy-Item .env.example .env                     # 02. Make copy from .env example     # open .env and add your own keys
+
+# Sync
+
 uv sync
 uv run python hello_llm.py
 ```
