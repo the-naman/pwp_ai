@@ -1,7 +1,7 @@
 [project]
 name = "day-01"
 version = "0.1.0"
-description = "Add your description here"
+description = "hello_llm.py and a notebook: send a prompt to an LLM through Groq and read the reply"
 readme = "README.md"
 authors = [
     { name = "Kumar Naman", email = "103568455+the-naman@users.noreply.github.com" }

@@ -17,12 +17,16 @@ from the first LLM call onwards. Every day is a small, runnable [uv](https://doc
 
 ## Progress
 
+<!-- progress:start -->
 | Week | Day | Topic | What I built |
 |---|---|---|---|
-| 1 | 01 | First LLM call | `hello_llm.py` and a notebook: send a prompt, read the model's reply |
-| 1 | 02 | Roles and temperature | System, user and assistant roles; how temperature changes the answers |
+| 1 | 01 | [First LLM Call](week_01/day_01_First_LLM_Call) | hello_llm.py and a notebook: send a prompt to an LLM through Groq and read the reply |
+| 1 | 02 | [Role And Temperature](week_01/day_02_Role_And_Temperature) | System, user and assistant roles; how temperature changes the answers |
 
-More days are added as I go through the course (10 weeks in all).
+_2 days done in 1 week. This table is updated automatically from each day's `pyproject.toml` description._
+<!-- progress:end -->
+
+New days are added as I go through the course (10 weeks in all).
 
 ## Run a day
 
@@ -45,6 +49,7 @@ pwp_ai/
 ├── README.md
 ├── .gitignore
 ├── .env.example                      # key names only, no values
+├── tools/progress.py                 # rebuilds the Progress table (runs on GitHub after each push)
 └── week_01/
     ├── day_01_First_LLM_Call/        # uv project: pyproject.toml, uv.lock, src/, notebook
     └── day_02_Role_And_Temperature/

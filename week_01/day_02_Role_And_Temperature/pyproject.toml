@@ -1,7 +1,7 @@
 [project]
 name = "day-02"
 version = "0.1.0"
-description = "Add your description here"
+description = "System, user and assistant roles; how temperature changes the answers"
 readme = "README.md"
 authors = [
     { name = "Kumar Naman", email = "103568455+the-naman@users.noreply.github.com" }
