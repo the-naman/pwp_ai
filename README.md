@@ -69,7 +69,4 @@ The course videos and materials belong to their author and are not copied here.
 
 ---
 
-<div align="center">
 **Kumar Naman**, Data Engineer Learning AI Engineering · [kumarnaman.com](https://kumarnaman.com) · [GitHub](https://github.com/the-naman)
-
-</div>
