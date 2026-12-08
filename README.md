@@ -22,7 +22,7 @@ from the first LLM call onwards. Every day is a small, runnable [uv](https://doc
 | Week | Day | Topic                                                       | What I built                                                                         |
 | ---- | --- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | 1    | 01  | [First LLM Call](week_01/day_01_First_LLM_Call)             | hello_llm.py and a notebook: send a prompt to an LLM through Groq and read the reply |
-| 1    | 02  | [Role And Temperature](week_01/day_02_Role_And_Temperature) | System, user and assistant roles; how temperature changes the answers                |
+| 1    | 02  | [Role And Temperature](week_01/day_02_Role_And_Temperature) | -                                                                                    |
 
 _2 days done in 1 week. This table is updated automatically from each day's `pyproject.toml` description._
 
@@ -61,12 +61,13 @@ Each day's own `README.md` says what it covers and how to run it.
 pwp_ai/
 ├── README.md
 ├── .gitignore
-├── .env.example                    # key names only, no values
-├── .github/workflows/progress.yml  # runs tools/progress.py on GitHub after each push
-├── tools/progress.py               # rebuilds Progress and Layout in this README
+├── .env.example                      # key names only, no values
+├── uv.toml
+├── .github/workflows/progress.yml    # runs tools/progress.py on GitHub after each push
+├── tools/progress.py                 # rebuilds Progress and Layout in this README
 └── week_01/
-    ├── day_01_First_LLM_Call/      # hello_llm.py, hello_llm.ipynb
-    └── day_02_Role_And_Temperature/
+    ├── day_01_First_LLM_Call/        # hello_llm.py, hello_llm.ipynb
+    └── day_02_Role_And_Temperature/  # role_and_temperature.ipynb
 ```
 
 _Updated automatically from the files in the repo (ignored files such as `.env` never show)._
