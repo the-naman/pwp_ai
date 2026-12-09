@@ -7,7 +7,10 @@ authors = [
     { name = "Kumar Naman", email = "103568455+the-naman@users.noreply.github.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "groq>=1.7.0",
+    "python-dotenv>=1.2.4",
+]
 
 [project.scripts]
 day-03-token = "day_03_token:main"
