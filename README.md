@@ -22,7 +22,7 @@ from the first LLM call onwards. Every day is a small, runnable [uv](https://doc
 | Week | Day | Topic                                                       | What I built                                                                         |
 | ---- | --- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | 1    | 01  | [First LLM Call](week_01/day_01_First_LLM_Call)             | hello_llm.py and a notebook: send a prompt to an LLM through Groq and read the reply |
-| 1    | 02  | [Role And Temperature](week_01/day_02_Role_And_Temperature) | -                                                                                    |
+| 1    | 02  | [Role And Temperature](week_01/day_02_Role_And_Temperature) | System, user and assistant roles; how temperature changes the answers                |
 
 _2 days done in 1 week. This table is updated automatically from each day's `pyproject.toml` description._
 
