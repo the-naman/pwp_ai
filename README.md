@@ -29,8 +29,9 @@ from the first LLM call onwards. Every day is a small, runnable [uv](https://doc
 | 1    | 01  | [First LLM Call](week_01/day_01_First_LLM_Call)             | hello_llm.py and a notebook: send a prompt to an LLM through Groq and read the reply |
 | 1    | 02  | [Role And Temperature](week_01/day_02_Role_And_Temperature) | System, user and assistant roles; how temperature changes the answers                |
 | 1    | 03  | [Token](week_01/day_03_Token)                               | What is Token?                                                                       |
+| 1    | 04  | [Pydantic And JSON](week_01/day_04_Pydantic_And_JSON)       | -                                                                                    |
 
-_3 days done in 1 week. Updated automatically from each day's `pyproject.toml` description (or its notebook's Theory headings)._
+_4 days done in 1 week. Updated automatically from each day's `pyproject.toml` description (or its notebook's Theory headings)._
 
 <!-- progress:end -->
 
@@ -253,7 +254,8 @@ pwp_ai/
 └── week_01/
     ├── day_01_First_LLM_Call/        # hello_llm.py, hello_llm.ipynb
     ├── day_02_Role_And_Temperature/  # role_and_temperature.ipynb
-    └── day_03_Token/                 # Tokens.ipynb
+    ├── day_03_Token/                 # Tokens.ipynb
+    └── day_04_Pydantic_And_JSON/     # pydantic_and_JSON.ipynb
 ```
 
 _Updated automatically from the files in the repo (ignored files such as `.env` never show)._
