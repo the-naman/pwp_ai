@@ -22,7 +22,7 @@ from the first LLM call onwards. Every day is a small, runnable [uv](https://doc
 | Week | Day | Topic                                                       | What I built                                                                         |
 | ---- | --- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | 1    | 01  | [First LLM Call](week_01/day_01_First_LLM_Call)             | hello_llm.py and a notebook: send a prompt to an LLM through Groq and read the reply |
-| 1    | 02  | [Role And Temperature](week_01/day_02_Role_And_Temperature) | -                                                                                    |
+| 1    | 02  | [Role And Temperature](week_01/day_02_Role_And_Temperature) | System, user and assistant roles; how temperature changes the answers                |
 
 _2 days done in 1 week. This table is updated automatically from each day's `pyproject.toml` description._
 
@@ -32,27 +32,117 @@ New days are added as I go through the course (10 weeks in all).
 
 ## Run a day
 
-You need Python (the version is in each day's `.python-version`) and uv.
+Every day is its own small [uv](https://docs.astral.sh/uv/) project. The commands are for Windows PowerShell;
+`uv.toml` tells uv to use the Python already installed on the PC.
 
-```bash
-cd /pwp_ai/                                     # To reach into pwp_ai directory
-cd /week/                                       # To reach into pwp_ai/week directory
-cd /day/                                        # To reach into pwp_ai/week/day directory
+### Run an existing day
 
-uv init --vcs none Day_03_Your_Topic            # To make/ create/ initiallise any new day
-
-# If needed .env then copy existed .env or make copy from .env.example and then put the keys
-Copy-Item "C/D/E/F:\Path\To\Source\.env"        # 01. Copy existed .env
-
-Copy-Item .env.example .env                     # 02. Make copy from .env example
-                                                # open .env and add your own keys
-
-# Sync
-uv sync
+```powershell
+cd pwp_ai\week_01\day_01_First_LLM_Call
+Copy-Item ..\..\.env.example .env    # then open .env and add your own GROQ_API_KEY
+uv sync                              # makes .venv and installs the packages from uv.lock
 uv run python hello_llm.py
 ```
 
-Each day's own `README.md` says what it covers and how to run it.
+### Start a new day
+
+**1. Go to the week folder**
+
+```powershell
+cd pwp_ai
+mkdir week_02                        # only when a new week starts
+cd week_02
+```
+
+**2. Create the day**
+
+```powershell
+uv init --vcs none --package day_03_Your_Topic   # --vcs none: no extra .git inside the repo
+cd day_03_Your_Topic
+```
+
+- Name folders `week_NN` and `day_NN_Your_Topic` (lower case `day_`), or the Progress table skips them.
+- Open `pyproject.toml` and replace `description = "Add your description here"` with one line about the day.
+  That line becomes the "What I built" column.
+
+**3. Keys (`.env`)**
+
+```powershell
+Copy-Item ..\..\.env .env            # reuse the keys from the root .env
+# or
+Copy-Item ..\..\.env.example .env    # start empty, then paste your own keys into .env
+```
+
+`.env` is ignored by git, so keys never reach GitHub.
+
+**4. Virtual environment**
+
+```powershell
+python --version                     # the Python on this PC, for example 3.14
+uv venv --python 3.14                # makes .venv with that version
+.\.venv\Scripts\Activate.ps1         # optional: uv run works without activating
+deactivate                           # when you are done
+```
+
+If PowerShell refuses to run `Activate.ps1`, allow it for this window only:
+`Set-ExecutionPolicy -Scope Process Bypass`.
+
+**5. Packages**
+
+```powershell
+uv add groq python-dotenv            # adds them to pyproject.toml and uv.lock
+```
+
+**6. Code**
+
+```powershell
+code hello_llm.py                    # a script
+code hello_llm.ipynb                 # or a notebook (pick the .venv kernel)
+```
+
+```python
+import os
+
+from dotenv import load_dotenv
+from groq import Groq
+
+load_dotenv()  # reads .env from this folder
+api_key = os.getenv("GROQ_API_KEY")
+if not api_key:
+    raise ValueError("GROQ_API_KEY is missing: add it to .env")
+
+client = Groq(api_key=api_key)
+model = "openai/gpt-oss-120b"
+
+question = input("Ask your question: ")  # for example: Whose website is kumarnaman.com?
+messages = [{"role": "user", "content": question}]
+
+response = client.chat.completions.create(model=model, messages=messages)
+answer = response.choices[0].message.content
+
+print(response)  # the full reply: model, token usage, timing
+print(answer)  # just the answer text
+```
+
+**7. Run**
+
+```powershell
+uv run python hello_llm.py
+```
+
+**8. Save to GitHub**
+
+```powershell
+# notebooks first: Clear All Outputs, then save
+cd ..\..                             # back to pwp_ai
+git pull --rebase                    # GitHub's bot may have updated this README
+git add -A
+git status --short                   # no .env and no .venv in the list
+git commit -m "Day 03: Your Topic"
+git push
+```
+
+Within a minute GitHub updates the Progress table and the Layout below.
 
 ## Layout
 
