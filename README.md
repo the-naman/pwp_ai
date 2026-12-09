@@ -44,7 +44,8 @@ uv init --vcs none Day_03_Your_Topic            # To make/ create/ initiallise a
 # If needed .env then copy existed .env or make copy from .env.example and then put the keys
 Copy-Item "C/D/E/F:\Path\To\Source\.env"        # 01. Copy existed .env
 
-Copy-Item .env.example .env                     # 02. Make copy from .env example     # open .env and add your own keys
+Copy-Item .env.example .env                     # 02. Make copy from .env example
+                                                # open .env and add your own keys
 
 # Sync
 uv sync
