@@ -23,8 +23,9 @@ from the first LLM call onwards. Every day is a small, runnable [uv](https://doc
 | ---- | --- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | 1    | 01  | [First LLM Call](week_01/day_01_First_LLM_Call)             | hello_llm.py and a notebook: send a prompt to an LLM through Groq and read the reply |
 | 1    | 02  | [Role And Temperature](week_01/day_02_Role_And_Temperature) | System, user and assistant roles; how temperature changes the answers                |
+| 1    | 03  | [Token](week_01/day_03_Token)                               | -                                                                                    |
 
-_2 days done in 1 week. This table is updated automatically from each day's `pyproject.toml` description._
+_3 days done in 1 week. This table is updated automatically from each day's `pyproject.toml` description._
 
 <!-- progress:end -->
 
@@ -162,7 +163,8 @@ pwp_ai/
 ├── tools/progress.py                 # rebuilds Progress and Layout in this README
 └── week_01/
     ├── day_01_First_LLM_Call/        # hello_llm.py, hello_llm.ipynb
-    └── day_02_Role_And_Temperature/  # role_and_temperature.ipynb
+    ├── day_02_Role_And_Temperature/  # role_and_temperature.ipynb
+    └── day_03_Token/                 # Token.ipynb
 ```
 
 _Updated automatically from the files in the repo (ignored files such as `.env` never show)._
