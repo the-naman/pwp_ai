@@ -2,16 +2,23 @@
 
 Progress (between <!-- progress:start --> and <!-- progress:end -->), one row per folder week_NN/day_NN_Some_Topic:
   Topic        = the folder name after day_NN_, underscores as spaces, linked to the folder
-  What I built = `description` in that day's pyproject.toml (uv init writes it; change the placeholder),
-                 else the first plain line of that day's README.md, else "-"
-Layout (between <!-- layout:start --> and <!-- layout:end -->): a tree of the files git tracks, so .env, .venv
-and other ignored files never show. Each day folder lists its own code files (.py at the top, notebooks).
+  What I built = the first of these that has text:
+                   1. `description` in that day's pyproject.toml (uv init writes a placeholder; replace it)
+                   2. the first plain line of that day's README.md
+                   3. the `##` headings under `# Theory` in that day's notebooks, joined with "; "
+                 else "-"
+Layout (between <!-- layout:start --> and <!-- layout:end -->): a tree of the files in git's index (tracked or
+staged), so .env, .venv and other ignored files never show. Each day folder lists its own code files
+(.py first, then notebooks).
 Output is already in Prettier's Markdown style, so formatting README.md in VS Code does not fight the bot.
 Standard library only.
+Runs on GitHub after every push (.github/workflows/progress.yml) and, once the hook is switched on with
+`git config core.hooksPath .githooks`, on every local commit (.githooks/pre-commit).
 Run: python tools/progress.py          (rewrites README.md if needed)
      python tools/progress.py --check  (exit 1 if README.md is out of date, changes nothing)
 """
 
+import json
 import re
 import subprocess
 import sys
@@ -28,10 +35,13 @@ WEEK = re.compile(r"^week_(\d+)$")
 # Notes shown next to known root files in the Layout tree. Anything else is listed without a note.
 NOTES = {
     ".env.example": "key names only, no values",
+    ".gitattributes": "keeps the hook's line endings Unix-style",
+    "uv.toml": "uv uses the Python installed on the PC",
+    ".githooks/pre-commit": "updates Progress and Layout on every local commit",
     "tools/progress.py": "rebuilds Progress and Layout in this README",
     ".github/workflows/progress.yml": "runs tools/progress.py on GitHub after each push",
 }
-FIRST = ["README.md", ".gitignore", ".env.example"]  # these root files come first, in this order
+FIRST = ["README.md", ".gitignore", ".gitattributes", ".env.example"]  # these root files come first, in this order
 CODE = (".py", ".ipynb")  # day files worth naming in the Layout tree
 
 
@@ -69,7 +79,47 @@ def summary(day):
             if fence or not s or s.startswith(("#", "<!--", "|", "!", "---")):
                 continue
             return cell(s)
-    return "-"
+    theory = notebook_theory(day)
+    return cell(theory) if theory else "-"
+
+
+def heading(line):
+    """('#' count, clean text) for a Markdown heading line, else None. Strips *, _, ` and a trailing colon."""
+    m = re.match(r"^(#{1,6})\s+(.*)$", line.strip())
+    if not m:
+        return None
+    text = re.sub(r"(?<!\w)_+|_+(?!\w)", "", re.sub(r"[*`]", "", m.group(2)))  # keeps snake_case words
+    text = re.sub(r"\s*:\s*", ": ", text).strip().rstrip(":").strip()
+    return len(m.group(1)), " ".join(text.split())
+
+
+def notebook_theory(day):
+    """The `##` headings under a `# Theory` heading in the day's notebooks (top folder only), in order."""
+    found = []
+    for nb in sorted(day.glob("*.ipynb")):
+        try:
+            cells = json.loads(nb.read_text(encoding="utf-8")).get("cells", [])
+        except (ValueError, OSError):
+            continue
+        in_theory = False
+        for c in cells:
+            if c.get("cell_type") != "markdown":
+                continue
+            src = c.get("source", "")
+            fence = False
+            for line in (src if isinstance(src, str) else "".join(src)).splitlines():
+                if line.strip().startswith("```"):
+                    fence = not fence
+                    continue
+                h = None if fence else heading(line)
+                if not h:
+                    continue
+                level, text = h
+                if level == 1:
+                    in_theory = text.lower().startswith("theory")
+                elif level == 2 and in_theory and text and text not in found:
+                    found.append(text)
+    return "; ".join(found)
 
 
 def rows(files):
@@ -99,7 +149,7 @@ def table(found):
     lines = [line(head), "| " + " | ".join("-" * c for c in cols) + " |"] + [line(r) for r in body]
     days, weeks = len(found), len({w for w, *_ in found})
     note = (f"_{days} day{'s' if days != 1 else ''} done in {weeks} week{'s' if weeks != 1 else ''}. "
-            "This table is updated automatically from each day's `pyproject.toml` description._")
+            "Updated automatically from each day's `pyproject.toml` description (or its notebook's Theory headings)._")
     lines += ["", note]
     return "\n".join(lines)
 
@@ -108,11 +158,12 @@ def table(found):
 
 
 def tracked():
-    """Files git tracks (plus new ones not ignored), as POSIX paths. Falls back to a plain walk without git."""
+    """Files in git's index (what the next commit holds), as POSIX paths. The commit hook and GitHub's bot
+    therefore see the same list. Falls back to a plain walk when git is not available."""
     try:
-        out = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+        out = subprocess.run(["git", "ls-files", "--cached", "-z"],
                              cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8")
-        files = [f for f in out.split("\0") if f]
+        return sorted(f for f in out.split("\0") if f)
     except (OSError, subprocess.CalledProcessError):
         skip = {".git", ".venv", "__pycache__", ".ipynb_checkpoints", "node_modules"}
         files = []
@@ -121,7 +172,7 @@ def tracked():
             secret = p.name.startswith(".env") and p.name != ".env.example"
             if p.is_file() and not secret and not skip & set(rel.parts):
                 files.append(rel.as_posix())
-    return sorted(f for f in files if (ROOT / f).is_file())
+        return sorted(files)
 
 
 def nest(files):

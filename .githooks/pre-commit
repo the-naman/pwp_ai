@@ -1,0 +1,21 @@
+#!/bin/sh
+# Updates the Progress table and the Layout tree in README.md on every commit, so "What I built" is
+# current in the same commit (and GitHub's bot has nothing left to change).
+# Switch on once per clone:  git config core.hooksPath .githooks
+# Safe by design: it never stops a commit. No Python, a script error, or README edits of yours that are
+# not staged yet -> it does nothing, and GitHub's progress workflow updates README after the push instead.
+
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+cd "$root" || exit 0
+[ -f tools/progress.py ] || exit 0
+
+# Leave README alone when it has edits you have not staged; they must not slip into this commit.
+git diff --quiet -- README.md || exit 0
+
+for py in python python3 py; do
+  if "$py" tools/progress.py >/dev/null 2>&1; then
+    git add README.md
+    break
+  fi
+done
+exit 0

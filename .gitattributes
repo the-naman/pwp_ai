@@ -1,0 +1,2 @@
+# The commit hook is a shell script: keep Unix line endings on Windows too, or Git cannot run it
+.githooks/* text eol=lf
