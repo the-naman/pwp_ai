@@ -253,7 +253,7 @@ pwp_ai/
 └── week_01/
     ├── day_01_First_LLM_Call/        # hello_llm.py, hello_llm.ipynb
     ├── day_02_Role_And_Temperature/  # role_and_temperature.ipynb
-    └── day_03_Token/                 # Token.ipynb
+    └── day_03_Token/                 # Tokens.ipynb
 ```
 
 _Updated automatically from the files in the repo (ignored files such as `.env` never show)._
