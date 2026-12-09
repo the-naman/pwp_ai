@@ -91,6 +91,10 @@ If PowerShell refuses to run `Activate.ps1`, allow it for this window only:
 
 ```powershell
 uv add groq python-dotenv            # adds them to pyproject.toml and uv.lock
+
+uv add --dev ipykernel               # adds ipynb kernel, use only when using .ipynb notebooks
+then ctrl + shift + P   --> Select Interpreter  --> Enter Interpreter path  --> Paste that day .\.venv\Scripts\python.exe path
+then select kernel --> select that day from the kernel list
 ```
 
 **6. Code**
