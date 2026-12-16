@@ -24,14 +24,15 @@ from the first LLM call onwards. Every day is a small, runnable [uv](https://doc
 
 <!-- progress:start -->
 
-| Week | Day | Topic                                                       | What I built                                                                         |
-| ---- | --- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| 1    | 01  | [First LLM Call](week_01/day_01_First_LLM_Call)             | hello_llm.py and a notebook: send a prompt to an LLM through Groq and read the reply |
-| 1    | 02  | [Role And Temperature](week_01/day_02_Role_And_Temperature) | System, user and assistant roles; how temperature changes the answers                |
-| 1    | 03  | [Token](week_01/day_03_Token)                               | What is Token?                                                                       |
-| 1    | 04  | [Pydantic And JSON](week_01/day_04_Pydantic_And_JSON)       | Definition; Problem and Solution                                                     |
+| Week | Day | Topic                                                             | What I built                                                                         |
+| ---- | --- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 1    | 01  | [First LLM Call](week_01/day_01_First_LLM_Call)                   | hello_llm.py and a notebook: send a prompt to an LLM through Groq and read the reply |
+| 1    | 02  | [Role And Temperature](week_01/day_02_Role_And_Temperature)       | System, user and assistant roles; how temperature changes the answers                |
+| 1    | 03  | [Token](week_01/day_03_Token)                                     | What is Token?                                                                       |
+| 1    | 04  | [Pydantic And JSON](week_01/day_04_Pydantic_And_JSON)             | Definition; Problem and Solution                                                     |
+| 1    | 05  | [Mini Project Resume ATS](week_01/day_05_Mini_Project_Resume_ATS) | -                                                                                    |
 
-_4 days done in 1 week. Updated automatically from each day's `pyproject.toml` description (or its notebook's Theory headings)._
+_5 days done in 1 week. Updated automatically from each day's `pyproject.toml` description (or its notebook's Theory headings)._
 
 <!-- progress:end -->
 
@@ -245,17 +246,18 @@ Repo Companion (VS Code) does the same by itself after 5 quiet minutes.
 pwp_ai/
 ├── README.md
 ├── .gitignore
-├── .gitattributes                    # keeps the hook's line endings Unix-style
-├── .env.example                      # key names only, no values
-├── uv.toml                           # uv uses the Python installed on the PC
-├── .githooks/pre-commit              # updates Progress and Layout on every local commit
-├── .github/workflows/progress.yml    # runs tools/progress.py on GitHub after each push
-├── tools/progress.py                 # rebuilds Progress and Layout in this README
+├── .gitattributes                       # keeps the hook's line endings Unix-style
+├── .env.example                         # key names only, no values
+├── uv.toml                              # uv uses the Python installed on the PC
+├── .githooks/pre-commit                 # updates Progress and Layout on every local commit
+├── .github/workflows/progress.yml       # runs tools/progress.py on GitHub after each push
+├── tools/progress.py                    # rebuilds Progress and Layout in this README
 └── week_01/
-    ├── day_01_First_LLM_Call/        # hello_llm.py, hello_llm.ipynb
-    ├── day_02_Role_And_Temperature/  # role_and_temperature.ipynb
-    ├── day_03_Token/                 # Tokens.ipynb
-    └── day_04_Pydantic_And_JSON/     # pydantic_and_JSON.ipynb
+    ├── day_01_First_LLM_Call/           # hello_llm.py, hello_llm.ipynb
+    ├── day_02_Role_And_Temperature/     # role_and_temperature.ipynb
+    ├── day_03_Token/                    # Tokens.ipynb
+    ├── day_04_Pydantic_And_JSON/        # pydantic_and_JSON.ipynb
+    └── day_05_Mini_Project_Resume_ATS/  # mini_project_resume_ats.ipynb
 ```
 
 _Updated automatically from the files in the repo (ignored files such as `.env` never show)._
